@@ -1,6 +1,9 @@
 import {v2 as cloudinary} from "cloudinary";
+import dotenv from 'dotenv';
 
-import fs from "fs";
+import fs, { existsSync } from "fs";
+
+dotenv.config();
 
 cloudinary.config({
     cloud_name:process.env.CLOUDINARY_CLOUD_NAME,
@@ -18,11 +21,16 @@ const uploadOnCloudinary= async (localFilePath) =>{
         })
         //file has been upload successfully
         console.log("file has been uploaded on cloudinary successfully",response.url);
+        fs.unlinkSync(localFilePath);
         return response;
 
     }
     catch(error){
-        fs.unlinkSync(localFilePath) //remove the locally saved temporary file as the upload operation got failed
+        console.log("cloudinary upload error",error);
+        if(fs.existsSync(localFilePath)) {
+            fs.unlinkSync(localFilePath);
+
+        }  //remove the locally saved temporary file as the upload operation got failed
         return null;
     }
 }
@@ -30,10 +38,12 @@ const uploadOnCloudinary= async (localFilePath) =>{
 
 
 
-cloudinary.v2.uploader
-.upload("dog.mp4", {
-  resource_type: "video", 
-  public_id: "my_dog",
-  overwrite: true, 
-  notification_url: "https://mysite.example.com/notify_endpoint"})
-.then(result=>console.log(result));
+// cloudinary.uploader
+// .upload("dog.mp4", {
+//   resource_type: "video", 
+//   public_id: "my_dog",
+//   overwrite: true, 
+//   notification_url: "https://mysite.example.com/notify_endpoint"})
+// .then(result=>console.log(result));
+
+export {uploadOnCloudinary}
