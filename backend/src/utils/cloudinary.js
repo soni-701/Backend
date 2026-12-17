@@ -26,7 +26,10 @@ const uploadOnCloudinary= async (localFilePath) =>{
 
     }
     catch(error){
-        console.log("cloudinary upload error",error);
+        console.log("CLOUDINARY ERROR:", error);
+         console.log("MESSAGE:", error.message);
+        console.log("HTTP CODE:", error.http_code);
+         console.log("DETAILS:", error.error);
         if(fs.existsSync(localFilePath)) {
             fs.unlinkSync(localFilePath);
 
